@@ -23,7 +23,7 @@ This lab sets up basic Layer-3 connectivity on the `Fundy Harbour Logistics` bra
 * Tested ICMP reachability from `Test Host` to `vyos-branch-fw01` (`ping -c 3 192.168.10.1` — 3/3 packets received, 0% packet loss, ~1.9 ms RTT).
 
 ### Screenshots
-* `screenshots/01-testhost-ip-route-ping.png` — Interface status, routing table, and ping verification to `192.168.10.1`.
+* `screenshots/lab01-testhost-ip-ping-vyos.png` — Interface status, routing table, and ping verification to `192.168.10.1`.
 
 ## Troubleshooting & Lessons Learned
 
