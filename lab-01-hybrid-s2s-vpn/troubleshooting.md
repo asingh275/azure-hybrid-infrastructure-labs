@@ -46,3 +46,20 @@ This lab sets up basic Layer-3 connectivity on the `Fundy Harbour Logistics` bra
 ## Next Steps
 * Configure outbound NAT/masquerade and baseline firewall rules on `vyos-branch-fw01` (`eth0`).
 * Start with Azure side of lab. 
+
+---
+
+## Session 2 (2026-12-11): VyOS Outbound NAT & Stateful Firewall
+
+### What I Worked On
+* Configured source NAT (`masquerade`) on `vyos-branch-fw01` out `eth0` for `192.168.10.0/24` so `Test Host` (`192.168.10.10`) can reach external destinations (`1.1.1.1`, `google.com`).
+* Set up stateful firewall rules on VyOS using global state tracking (`established` / `related` accepted, `invalid` dropped) along with `forward` and `input` filters (`default-action drop`).
+* Verified outbound connectivity from `Test Host` and checked NAT translation entries and firewall rule packet counters on `vyos-branch-fw01`.
+
+### Doubts & Things That Clicked
+* **How `192.168.64.2` reaches the public internet:** Even though `eth0` gets a private IP on UTM's Shared Network and feels isolated from my Mac, UTM's Shared Network acts like a virtual NAT router that shares my Mac's network connection outward. Traffic from `Test Host` goes through two NAT hops—first masqueraded to `eth0`'s IP on VyOS, then translated again by UTM Shared Network through my Mac's connection.
+* **Why input rule 30 (`UDP` 67 -> 68) is there:** Since `eth0` uses DHCP, VyOS needs inbound DHCP lease offers and renewals (`UDP` source port `67`, destination port `68`) to reach the router even when the `input` filter defaults to `drop`.
+* **Why `forward` rule 10 counters jumped while `input` rule 20 only bumped slightly:** Pinging `1.1.1.1` passes *through* the router (`forward` chain), whereas pinging `192.168.10.1` is aimed *at* the router itself (`input` chain), with return traffic handled automatically by connection tracking.
+
+### Next Up
+* Plan non-overlapping Azure VNet/subnet IP space and start standing up the Azure side for the hybrid site-to-site VPN.
